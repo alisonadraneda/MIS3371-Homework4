@@ -1,0 +1,306 @@
+<!--
+Program Name: homework3.html
+Author: Alison Adraneda
+Date Created: 06/18/2026
+Date Last Edited: 06/30/2026
+Version: 3.0
+Description: Patient Registration Form for MIS 3371 Homework 3
+-->
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+
+    <title>Patient Registration Form</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div id="header">
+        <h3 id="welcomeMessage"></h3>
+        <div id="newUserSection"></div>
+        <img src="cliniclogo.jpg" alt="Clinic Logo" width="200">
+
+        <h1>A&A Medical Care</h1>
+
+        <p>
+            Today's Date:
+            <script>
+                document.write(new Date().toLocaleDateString());
+            </script>
+        </p>
+
+    </div>
+
+    <hr>
+
+    <form action="thankyou.html" onsubmit="return validateForm()">
+        <h2>Account Information</h2>
+
+        <label>User ID:</label>
+
+        <input type="text" id="userID" maxlength="20"
+            oninput="this.value=this.value.toLowerCase(); validateUserID(); updateSubmitButton();"
+            title="5-20 characters. Must start with a letter. Letters, numbers, underscore (_) and dash (-) only. No spaces."
+            required>
+
+        <span id="userIDError" class="error"></span>
+        <br><br>
+        <label>Password:</label>
+
+        <input type="password" id="password" maxlength="20" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,20}"
+            title="8-20 characters. At least one uppercase, one lowercase, and one number."
+            oninput="validatePassword(); updateSubmitButton();" required>
+
+        <span id="passwordError" class="error"></span>
+
+        <br><br>
+
+        <label>Re-enter Password:</label>
+
+        <input type="password" id="confirmPassword" maxlength="20"
+            oninput="validateConfirmPassword(); updateSubmitButton();" title="Re-enter your password." required>
+
+        <span id="confirmPasswordError" class="error"></span>
+
+        <br><br>
+
+        <h2>Patient Information</h2>
+
+        <label>First Name:</label>
+        <input type="text" id="firstName" maxlength="30" title="Letters, apostrophes, and dashes only."
+            oninput="validateFirstName(); saveField(this); updateSubmitButton();" required>
+        <span id="firstNameError" class="error"></span>
+        <label style="margin-left:20px;">MI:</label>
+
+
+        <input type="text" id="middleInitial" maxlength="1" title="Optional. One letter only."
+            oninput="validateMiddleInitial(); saveField(this); updateSubmitButton();" style="width:35px;">
+
+        <span id="middleInitialError" class="error"></span>
+
+
+        <label style="margin-left:20px;">Last Name:</label>
+        <input type="text" id="lastName" maxlength="30" pattern="[A-Za-z' -]{1,30}"
+            title="Letters, apostrophes, and dashes only."
+            oninput="validateLastName(); saveField(this); updateSubmitButton();" required>
+
+        <span id="lastNameError" class="error"></span>
+
+        <label>Date of Birth:</label>
+
+        <input type="date" id="dob" required title="Select your date of birth."
+            oninput="validateDOB(); updateSubmitButton();">
+
+        <span id="dobError" class="error"></span>
+        <br><br>
+
+        <label>Social Security Number:</label>
+
+        <input type="password" id="ssn" maxlength="11" placeholder="123-45-6789" title="Enter 9 digits."
+            oninput="formatSSN(); updateSubmitButton();" required>
+
+        <span id="ssnError" class="error"></span>
+
+        <br><br>
+
+        <h2>Address Information</h2>
+
+        <label>Address Line 1:</label>
+
+        <input type="text" id="address1" maxlength="30" placeholder="Apartment, Suite, etc."
+            title="Required. 2-30 characters." oninput="validateAddress1(); saveField(this); updateSubmitButton();"
+            required>
+
+        <span id="address1Error" class="error"></span>
+        <br><br>
+
+        <label>Address Line 2:</label>
+
+        <input type="text" id="address2" maxlength="30" placeholder="(Optional)" title="Optional. 2-30 characters."
+            oninput="validateAddress2(); saveField(this); updateSubmitButton();">
+
+        <span id="address2Error" class="error"></span>
+        <br><br>
+
+        <label>City:</label>
+
+        <input type="text" id="city" maxlength="30" title="Enter your city."
+            oninput="validateCity(); saveField(this); updateSubmitButton();" required>
+
+        <span id="cityError" class="error"></span>
+        <br><br>
+
+        <label>State:</label>
+
+        <select id="state" required title="Select your state"
+            onchange="validateState(); saveField(this); updateSubmitButton();">
+
+            <option value="">Select State</option>
+
+        </select>
+
+        <span id="stateError" class="error"></span>
+
+        <br><br>
+
+        <label>ZIP Code:</label>
+
+        <input type="text" id="zip" maxlength="5" placeholder="77002" title="Enter 5-digit ZIP Code."
+            oninput="validateZip(); saveField(this); updateSubmitButton();" required>
+
+        <span id="zipError" class="error"></span>
+        <br><br>
+
+        <h2>Contact Information</h2>
+
+        <label>Phone Number:</label>
+
+        <input type="text" id="phone" maxlength="12" placeholder="713-555-1234" title="Enter a 10-digit phone number."
+            oninput="formatPhone(); saveField(this); updateSubmitButton();" required>
+
+        <span id="phoneError" class="error"></span>
+        <br><br>
+
+        <label>Email Address:</label>
+
+        <input type="email" id="email" maxlength="50" title="Enter a valid email address."
+            oninput="validateEmail(); saveField(this); updateSubmitButton();" required>
+
+        <span id="emailError" class="error"></span>
+        <br>
+
+        <h2>Medical Information</h2>
+        <label>Current Symptoms:</label>
+
+        <br>
+
+        <textarea id="symptoms" rows="4" cols="40" placeholder="Describe your symptoms..."
+            title="Describe your symptoms."
+            oninput="validateSymptoms(); saveField(this); updateSubmitButton();"></textarea>
+
+        <span id="symptomsError" class="error"></span>
+        <br><br>
+
+        <label>Medical History:</label>
+
+        <br>
+
+<input type="checkbox" value="Diabetes" onchange="saveMedicalHistory()"> Diabetes
+<br>
+
+<input type="checkbox" value="Asthma" onchange="saveMedicalHistory()"> Asthma
+<br>
+
+<input type="checkbox" value="Pneumonia" onchange="saveMedicalHistory()"> Pneumonia
+<br>
+
+<input type="checkbox" value="Hepatitis" onchange="saveMedicalHistory()"> Hepatitis
+<br>
+
+<input type="checkbox" value="Tuberculosis" onchange="saveMedicalHistory()"> Tuberculosis
+
+        <h2>Additional Information</h2>
+
+        <label>Gender:</label>
+
+<input type="radio" name="gender" value="Male"
+onchange="validateGender(); saveRadio('gender'); updateSubmitButton();"> Male
+
+<input type="radio" name="gender" value="Female"
+onchange="validateGender(); saveRadio('gender'); updateSubmitButton();"> Female
+
+<input type="radio" name="gender" value="Other"
+onchange="validateGender(); saveRadio('gender'); updateSubmitButton();"> Other
+
+        <span id="genderError" class="error"></span>
+
+        <br><br>
+
+        <label>Do you have health insurance?</label>
+
+        <br>
+
+        <input type="radio" name="insurance" value="Yes"
+            onchange="validateInsurance(); saveRadio('insurance'); updateSubmitButton();"> Yes
+
+        <input type="radio" name="insurance" value="No"
+            onchange="validateInsurance(); saveRadio('insurance'); updateSubmitButton();"> No
+
+        <span id="insuranceError" class="error"></span>
+
+        <br><br>
+        <label>Are your vaccinations up to date?</label>
+
+        <br>
+
+        <input type="radio" name="vaccinated" value="Yes"
+            onchange="validateVaccinated(); saveRadio('vaccinated'); updateSubmitButton();"> Yes
+
+        <input type="radio" name="vaccinated" value="No"
+            onchange="validateVaccinated(); saveRadio('vaccinated'); updateSubmitButton();"> No
+
+        <span id="vaccinatedError" class="error"></span>
+        <br><br>
+
+        <label>Health Rating:</label>
+
+
+        <br>
+
+        <input type="range" id="healthRating" min="1" max="10" value="5"
+            oninput="updateRating(); saveField(this); updateSubmitButton();">
+
+        <span id="ratingValue">5</span>
+
+        <br><br>
+        <br>
+
+        <input type="checkbox" id="rememberMe" checked>
+        <label for="rememberMe">Remember Me</label>
+
+        <br><br>
+        <input type="button" value="Review" onclick="reviewForm();">
+        <input type="button" value="Validate" onclick="validateForm();">
+        <input type="submit" id="submitBtn" value="Submit Form" disabled>
+        <input type="reset" value="Clear Form" onclick="clearForm()">
+    </form>
+    <div id="reviewSection">
+        <h2 id="reviewHeading">PLEASE REVIEW THIS INFORMATION</h2>
+
+        <table id="reviewTable" border="1">
+            <tr>
+                <th>Field</th>
+                <th>Information</th>
+            </tr>
+        </table>
+        <div id="reviewArea"></div>
+
+    </div>
+
+    <div id="footer">
+
+        <hr>
+
+        <p>A&A Medical Care</p>
+
+        <a href="mailto:contact@aamedicalcare.com">
+            <button type="button">Contact Us</button>
+        </a>
+
+    </div>
+    <script src="script.js"></script>
+
+    <h2>Health Resources</h2>
+
+    <iframe src="https://www.cdc.gov" width="100%" height="350" title="CDC Health Information">
+    </iframe>
+
+</body>
+
+</html>

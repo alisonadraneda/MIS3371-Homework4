@@ -1,0 +1,144 @@
+/*
+Program Name: style.css
+Author: Alison Adraneda
+Date Created: 06/18/2026
+Date Last Edited: 06/26/2026
+Version: 1.0
+Description: CSS styling for Patient Registration Form
+*/
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, sans-serif;
+    background-color: #c9ede4;
+    margin: 15px;
+
+padding-top: 90px;
+padding-bottom: 70px;
+}
+
+#header {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 1000px;
+    box-sizing: border-box;
+
+    text-align: center;
+    background-color: #033057;
+    color: white;
+padding: 2px 0;
+    border-radius: 0 0 10px 10px;
+
+    z-index: 1000;
+}
+
+
+#header img {width: 60px;}
+
+h1 {
+    font-family: Garamond, serif;
+    color: rgb(246, 248, 253);
+    font-size: 26px;
+    margin: 6px 0;
+}
+#welcomeMessage {
+    font-size: 18px;
+    margin: 4px 0;
+}
+#header p {
+    margin: 4px 0;
+    font-size: 16px;
+}
+
+h2 { color: #006d84;
+    border-bottom: 2px solid #084a19;
+    padding-bottom: 5px;}
+
+form {
+    background-color: #e4eef6;
+    padding: 25px;
+    border-radius: 10px;
+
+    width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;
+
+    margin: 20px auto 80px auto;
+}
+
+input,
+textarea,
+select {padding: 6px;
+    margin-top: 5px;
+    border: 1px solid #76ba88;
+    border-radius: 5px;}
+
+input[type="submit"],
+input[type="reset"] {
+    background-color: #006d84;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {background-color: #07451b;}
+
+#footer {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 1000px;
+
+    background-color: #003057;
+    color: white;
+    text-align: center;
+
+    padding: 4px 0;
+    z-index: 999;
+}
+
+#footer p {
+    margin: 2px 0;
+    font-size: 14px;
+}
+
+#footer button {
+    margin: 2px 0;
+    padding: 2px 8px;
+    font-size: 13px;
+}
+#reviewTable {
+    width: 70%;
+    border-collapse: collapse;
+    margin: 20px auto 120px auto;
+}
+#reviewSection {
+    max-width: 1000px;
+    margin: 30px auto 120px auto;
+}
+
+#reviewHeading {
+    text-align: center;
+}
+#reviewTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#reviewTable th {
+    background-color: #d8e8ef;
+}
+.error{
+    color:red;
+    font-size:12px;
+    display:block;
+    height:18px;
+}
